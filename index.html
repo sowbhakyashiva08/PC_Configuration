@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131c">
+<title>Dream PC Configurator</title>
+<style>
+:root{--bg:#0b0e15;--panel:#151a26;--panel2:#1d2433;--text:#f4f6fb;--muted:#aab3c4;--accent:#8b7cff;--line:#30394b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#28234c 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:32px 18px 20px;text-align:center}header .tag{color:#b9adff;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700}h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:10px 0}header p{color:var(--muted);max-width:650px;margin:0 auto}
+main{max-width:1050px;margin:auto;padding:0 14px 50px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:18px;align-items:start}
+section,.preview{background:rgba(21,26,38,.94);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 12px 35px #0003}
+h2{font-size:19px;margin:0 0 16px}h3{font-size:14px;color:#c8c1ff;margin:22px 0 10px}
+.field{margin:0 0 16px}label{display:block;font-weight:650;margin-bottom:7px}.hint{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+select,input,textarea{width:100%;border:1px solid #39445a;border-radius:10px;background:#0f1420;color:var(--text);padding:12px;font:inherit;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:90px;resize:vertical}
+.preview{position:sticky;top:12px;overflow:hidden}.preview h2{margin-bottom:4px}.preview p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.scene{height:300px;border-radius:14px;background:linear-gradient(145deg,#222c42,#111522);position:relative;overflow:hidden;padding:20px;display:flex;align-items:center;justify-content:center}
+.monitor{width:58%;height:55%;border:8px solid var(--monitor,#252b38);border-bottom-width:15px;border-radius:9px;background:linear-gradient(135deg,#292d5d,#111827 55%,#34234e);position:absolute;top:25px;left:8%;box-shadow:0 0 25px #887aff33}
+.monitor:after{content:"";position:absolute;width:18%;height:25px;background:#555d70;bottom:-39px;left:41%;clip-path:polygon(35% 0,65% 0,75% 100%,25% 100%)}
+.monitor:before{content:"DREAM BUILD";position:absolute;inset:40% 0;text-align:center;color:#c9c2ff;font-size:12px;letter-spacing:3px}
+.case{position:absolute;right:9%;bottom:28px;width:27%;height:70%;border:5px solid var(--case,#e7e9ef);border-radius:13px;background:linear-gradient(145deg,#252c3a,#10141e);box-shadow:0 0 22px var(--glow,#8b7cff55);overflow:hidden}
+.case:before{content:"";position:absolute;inset:12px 10px 12px 10px;border-radius:8px;background:radial-gradient(circle at 50% 50%,var(--light,#8b7cff) 0 4%,transparent 5%),repeating-conic-gradient(from 0deg,var(--light,#8b7cff) 0 8deg,transparent 9deg 25deg);opacity:.65;filter:blur(.3px)}
+.case:after{content:"";position:absolute;left:10px;right:10px;top:10px;bottom:10px;border:1px solid #ffffff55;border-radius:7px}
+.keyboard{position:absolute;left:10%;bottom:19px;width:52%;height:18px;border-radius:5px;background:var(--keyboard,#d8dce8);box-shadow:0 0 12px var(--glow,#8b7cff55)}
+.keyboard:after{content:"";position:absolute;inset:4px 8px;background:repeating-linear-gradient(90deg,#3339 0 3px,transparent 3px 8px)}
+.preview-details{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.pill{background:#0f1420;border:1px solid var(--line);padding:9px 10px;border-radius:9px;font-size:12px;color:#dce1ee}.pill b{display:block;color:#9f94ff;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}button{border:0;border-radius:11px;padding:13px 17px;font:inherit;font-weight:750;cursor:pointer;background:var(--accent);color:white}button.secondary{background:#293246;border:1px solid #46516a}button:disabled{opacity:.5}
+.note{color:var(--muted);font-size:12px;margin-top:10px}.status{margin-top:12px;color:#bcb2ff;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.preview{position:static;grid-row:1}.scene{height:270px}section,.preview{padding:16px}}
+</style>
+</head>
+<body>
+<header><div class="tag">Build your next-level setup</div><h1>Dream PC Configurator</h1><p>Answer the questions below to describe your ideal PC. Watch the visual preview change, then create a PDF to share with your PC builder.</p></header>
+<main>
+<div class="layout">
+<div>
+<form id="pcForm">
+<section><h2>01 · Core PC components</h2>
+<div class="field"><label for="cpu">CPU preference</label><select id="cpu"><option>No preference — recommend the best</option><option>Intel Core i7</option><option>Intel Core i9</option><option>AMD Ryzen 7</option><option>AMD Ryzen 9</option><option>AMD Threadripper</option></select></div>
+<div class="field"><label for="gpu">Graphics card (GPU)</label><select id="gpu"><option>NVIDIA GeForce RTX</option><option>AMD Radeon RX</option><option>No preference — recommend the best</option></select></div>
+<div class="field"><label for="gpuLevel">GPU performance</label><select id="gpuLevel"><option>High-end — best performance</option><option>Enthusiast / flagship</option><option>Upper mid-range</option><option>Balanced performance</option></select></div>
+<div class="field"><label for="ram">RAM</label><select id="ram"><option>32GB</option><option selected>64GB</option><option>96GB</option><option>128GB</option></select></div>
+<div class="field"><label for="storage">Storage</label><select id="storage"><option>1TB SSD</option><option selected>2TB SSD + option to expand</option><option>4TB SSD</option><option>2TB SSD + additional HDD</option></select></div>
+<div class="field"><label for="cooling">Cooling preference</label><select id="cooling"><option>High-performance air cooling</option><option>240mm liquid cooling</option><option selected>360mm liquid cooling</option><option>Recommend the best cooling</option></select></div>
+</section>
+<section><h2>02 · What will you use it for?</h2>
+<div class="field"><label for="engines">Game engines / software</label><input id="engines" value="Unreal Engine 5, Unity" placeholder="e.g. Unreal Engine 5, Unity, Blender"></div>
+<div class="field"><label for="activities">Main activities</label><textarea id="activities">Game development, 4K video editing, 3D modelling and animation, gameplay recording and streaming</textarea></div>
+<div class="field"><label for="games">Games or demanding applications</label><textarea id="games" placeholder="List games or applications, if any"></textarea></div>
+</section>
+<section><h2>03 · Monitor preferences</h2>
+<div class="field"><label for="monitorSize">Monitor size</label><select id="monitorSize"><option>24-inch</option><option selected>27-inch</option><option>32-inch</option><option>34-inch ultrawide</option></select></div>
+<div class="field"><label for="resolution">Resolution</label><select id="resolution"><option>Full HD 1080p</option><option selected>QHD 1440p</option><option>4K UHD</option><option>Ultrawide</option></select></div>
+<div class="field"><label for="refresh">Refresh rate</label><select id="refresh"><option>100–144Hz</option><option selected>165–180Hz</option><option>240Hz or higher</option><option>60–75Hz</option></select></div>
+<div class="field"><label for="panel">Panel type</label><select id="panel"><option>IPS</option><option>OLED</option><option>Mini-LED</option><option>No preference</option></select></div>
+<div class="field"><label for="monitorColour">Monitor colour</label><select id="monitorColour"><option value="#252b38">Black</option><option value="#e7e9ef">White</option><option value="#777f91">Silver / grey</option></select></div>
+</section>
+<section><h2>04 · Keyboard, mouse & audio</h2>
+<div class="field"><label for="keyboardType">Keyboard type</label><select id="keyboardType"><option>Mechanical</option><option>Membrane</option><option>Low-profile mechanical</option><option>Wireless</option></select></div>
+<div class="field"><label for="keyboardColour">Keyboard colour</label><select id="keyboardColour"><option value="#d8dce8">White</option><option value="#252b38">Black</option><option value="#777f91">Grey</option><option value="#b7a6d8">Lavender</option></select></div>
+<div class="field"><label for="mouse">Mouse</label><select id="mouse"><option>Wireless gaming mouse</option><option>Wired gaming mouse</option><option>Ergonomic productivity mouse</option><option>No preference</option></select></div>
+<div class="field"><label for="audio">Audio</label><select id="audio"><option>Gaming headset with mic</option><option>Headphones + separate microphone</option><option>Speakers</option><option>Headset and speakers</option></select></div>
+</section>
+<section><h2>05 · Cabinet & overall look</h2>
+<div class="field"><label for="caseType">Cabinet style</label><select id="caseType"><option>Minimal clean design</option><option>Panoramic / aquarium glass</option><option>Mesh airflow-focused</option><option>Compact build</option><option>Full tower</option></select></div>
+<div class="field"><label for="caseColour">Cabinet colour</label><select id="caseColour"><option value="#e7e9ef">White</option><option value="#252b38">Black</option><option value="#777f91">Silver / grey</option></select></div>
+<div class="field"><label for="lighting">RGB lighting</label><select id="lighting"><option value="#8b7cff">Purple / violet</option><option value="#35d6c5">Teal</option><option value="#4da3ff">Blue</option><option value="#ff6b9d">Pink</option><option value="#f5f5f5">White</option><option value="#35c978">Green</option><option value="#252b38">No RGB</option></select></div>
+<div class="field"><label for="wifi">Connectivity</label><select id="wifi"><option>Wi-Fi 6E + Bluetooth</option><option>Wi-Fi 7 + Bluetooth</option><option>Ethernet only</option><option>Recommend the best</option></select></div>
+<div class="field"><label for="upgrade">Upgrade preference</label><select id="upgrade"><option>Easy future upgrades</option><option>Maximum performance now</option><option>Balanced and upgradeable</option></select></div>
+<div class="field"><label for="lifespan">Expected useful lifespan</label><select id="lifespan"><option>3–4 years</option><option selected>5–6 years</option><option>7+ years</option></select></div>
+<div class="field"><label for="extras">Anything else the builder should know?</label><textarea id="extras" placeholder="Any extra requirements, preferred brands, ports, desk setup, etc."></textarea></div>
+</section>
+<div class="actions"><button type="button" id="pdfBtn">Generate PDF</button><button type="button" class="secondary" id="shareBtn">Share PDF</button></div>
+<p class="note">Your answers stay in this browser until you close or refresh the page. Generate the PDF before leaving.</p><div class="status" id="status" aria-live="polite"></div>
+</form>
+</div>
+<aside class="preview">
+<h2>Live build preview</h2><p>A style preview based on your selected colours and setup.</p>
+<div class="scene" id="scene"><div class="monitor" id="monitor"></div><div class="case" id="case"></div><div class="keyboard" id="keyboard"></div></div>
+<div class="preview-details">
+<div class="pill"><b>Processor</b><span id="pCpu"></span></div><div class="pill"><b>Graphics</b><span id="pGpu"></span></div>
+<div class="pill"><b>Memory</b><span id="pRam"></span></div><div class="pill"><b>Storage</b><span id="pStorage"></span></div>
+<div class="pill"><b>Monitor</b><span id="pMonitor"></span></div><div class="pill"><b>Cabinet</b><span id="pCase"></span></div>
+</div>
+</aside>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const ids=['cpu','gpu','gpuLevel','ram','storage','cooling','engines','activities','games','monitorSize','resolution','refresh','panel','monitorColour','keyboardType','keyboardColour','mouse','audio','caseType','caseColour','lighting','wifi','upgrade','lifespan','extras'];
+function val(id){return $(id).value}
+function update(){
+ $('case').style.setProperty('--case',val('caseColour'));
+ $('monitor').style.setProperty('--monitor',val('monitorColour'));
+ $('keyboard').style.setProperty('--keyboard',val('keyboardColour'));
+ $('case').style.setProperty('--light',val('lighting'));
+ $('case').style.setProperty('--glow',val('lighting')+'66');
+ $('keyboard').style.setProperty('--glow',val('lighting')+'66');
+ $('pCpu').textContent=val('cpu');$('pGpu').textContent=val('gpu')+' · '+val('gpuLevel');
+ $('pRam').textContent=val('ram');$('pStorage').textContent=val('storage');
+ $('pMonitor').textContent=val('monitorSize')+' · '+val('resolution');
+ $('pCase').textContent=val('caseType')+' · '+(val('caseColour')==='#e7e9ef'?'White':val('caseColour')==='#252b38'?'Black':'Silver/grey');
+}
+ids.forEach(id=>$(id).addEventListener('input',update));update();
+function answers(){
+ return ids.map(id=>({question:document.querySelector('label[for="'+id+'"]').textContent,answer:val(id)||'Not specified'}));
+}
+function makePdf(){
+ $('status').textContent='Preparing your PDF…';
+ if(!window.jspdf){$('status').textContent='PDF library is still loading. Check your internet connection and try again.';return Promise.reject('PDF library unavailable')}
+ const {jsPDF}=window.jspdf;const doc=new jsPDF({unit:'mm',format:'a4'});let y=18;
+ doc.setFillColor(18,20,34);doc.rect(0,0,210,297,'F');
+ doc.setTextColor(255,255,255);doc.setFontSize(20);doc.text('Dream PC Configuration',15,y);y+=10;
+ doc.setFontSize(9);doc.setTextColor(185,177,255);doc.text('PC BUILDER REQUIREMENTS',15,y);y+=12;
+ doc.setFontSize(10);
+ answers().forEach((a,i)=>{
+   const q=doc.splitTextToSize((i+1)+'. '+a.question,175);
+   const ans=doc.splitTextToSize(a.answer,175);
+   const needed=(q.length+ans.length)*5+4;
+   if(y+needed>280){doc.addPage();doc.setFillColor(18,20,34);doc.rect(0,0,210,297,'F');y=18;}
+   doc.setTextColor(166,151,255);doc.text(q,15,y);y+=q.length*5;
+   doc.setTextColor(240,242,248);doc.text(ans,19,y);y+=ans.length*5+4;
+ });
+ doc.save('Dream-PC-Configuration.pdf');$('status').textContent='PDF downloaded. You can now attach it to WhatsApp or email.';
+ return Promise.resolve();
+}
+$('pdfBtn').addEventListener('click',()=>makePdf().catch(()=>{}));
+$('shareBtn').addEventListener('click',async()=>{
+ if(!window.jspdf){$('status').textContent='PDF library is loading. Please try again in a moment.';return}
+ $('status').textContent='Creating PDF for sharing…';
+ const {jsPDF}=window.jspdf;const doc=new jsPDF();doc.setFontSize(18);doc.text('Dream PC Configuration',14,18);let y=30;
+ answers().forEach((a,i)=>{const lines=doc.splitTextToSize((i+1)+'. '+a.question+': '+a.answer,180);if(y+lines.length*6>280){doc.addPage();y=18;}doc.setFontSize(10);doc.text(lines,14,y);y+=lines.length*6+3;});
+ const blob=doc.output('blob');const file=new File([blob],'Dream-PC-Configuration.pdf',{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'Dream PC Configuration'});$('status').textContent='Share sheet opened.';}catch(e){$('status').textContent='Sharing cancelled. Use Generate PDF, then attach it manually.';}}
+ else{doc.save('Dream-PC-Configuration.pdf');$('status').textContent='PDF downloaded. Open WhatsApp or email and attach the downloaded PDF.';}
+});
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body></html>
